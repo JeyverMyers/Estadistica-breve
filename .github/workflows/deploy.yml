@@ -24,7 +24,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # npm ci falla en Linux con locks hechos en Windows (paquetes opcionales de Tailwind); install respeta el lock y lo tolera.
+      - run: npm install --no-audit --no-fund
       - run: npm test
       # La app vive en https://<usuario>.github.io/<repositorio>/
       - run: npm run build
