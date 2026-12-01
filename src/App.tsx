@@ -5,6 +5,7 @@ import { Datos } from './screens/Datos'
 import { Variable } from './screens/Variable'
 import { Resultados } from './screens/Resultados'
 import { Historial } from './screens/Historial'
+import { ErrorBoundary } from './components/ErrorBoundary'
 
 // Chart.js, jsPDF y SheetJS pesan: se descargan solo al abrir Gráficos o Exportar.
 const Graficos = lazy(() => import('./screens/Graficos'))
@@ -42,13 +43,16 @@ export function App() {
 
   return (
     <Layout steps={STEPS} current={route} onNavigate={(id) => (location.hash = id)}>
-      {route === 'datos' && <Datos />}
-      {route === 'variable' && <Variable />}
-      {route === 'resultados' && <Resultados />}
-      {route === 'graficos' && <Suspense fallback={loading}><Graficos /></Suspense>}
-      {route === 'exportar' && <Suspense fallback={loading}><Exportar /></Suspense>}
-      {route === 'historial' && <Historial />}
-      {route === 'ajustes' && <Ajustes />}
+      {/* key: al cambiar de pantalla se descarta un error anterior. */}
+      <ErrorBoundary key={route}>
+        {route === 'datos' && <Datos />}
+        {route === 'variable' && <Variable />}
+        {route === 'resultados' && <Resultados />}
+        {route === 'graficos' && <Suspense fallback={loading}><Graficos /></Suspense>}
+        {route === 'exportar' && <Suspense fallback={loading}><Exportar /></Suspense>}
+        {route === 'historial' && <Historial />}
+        {route === 'ajustes' && <Ajustes />}
+      </ErrorBoundary>
     </Layout>
   )
 }

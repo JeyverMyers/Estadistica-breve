@@ -47,4 +47,15 @@ La imagen nunca sale del dispositivo. El motor y el idioma (~6 MB) se sirven des
 - **Historial**: cada análisis con datos válidos se guarda solo en este dispositivo (máximo 30). Se puede abrir, renombrar y eliminar. Importar un archivo o una foto crea un análisis nuevo; editar los datos actualiza el mismo.
 
 ## Estado
-Fase 1 lista: estructura, diseño base, PWA. Las fases 2 a 8 están en curso.
+Las 8 fases están completas:
+
+1. Estructura, diseño base y PWA instalable con modo sin conexión.
+2. Motor estadístico (funciones puras, coincide con Excel en PROMEDIO, MEDIANA, MODA, DESVEST.M/.P, CUARTIL.INC, PERCENTIL.INC, COEFICIENTE.ASIMETRIA, CURTOSIS, DESVPROM, MEDIA.GEOM y MEDIA.ARMO).
+3. Ingreso manual (tabla, lista, frecuencias, intervalos) y resultados con resumen en lenguaje natural.
+4. Gráficos cuantitativos y cualitativos con descarga en PNG.
+5. Importación de Excel/CSV.
+6. OCR de fotos con tabla de corrección.
+7. Procedimiento paso a paso, exportación PDF/Excel/PNG e historial.
+8. Pulido: auditoría de contraste WCAG AA (0 fallas en las 7 pantallas, modo claro y oscuro), nombres accesibles en todos los controles, foco visible, pantalla de error amigable y recuperación de datos guardados dañados.
+
+**Calidad:** 183 pruebas automáticas (`npm test`), incluidos casos límite (1 dato, todos iguales, vacíos, negativos, 100 000 datos) y archivos reales de Excel y CSV.

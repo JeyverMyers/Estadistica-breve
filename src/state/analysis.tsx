@@ -27,7 +27,10 @@ const fresh = (mode: InputMode = 'tabla'): StoredAnalysis => ({
 function load(): StoredAnalysis {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null') as StoredAnalysis | null
-    return s && MODES.includes(s.dataset?.mode) ? { ...fresh(), ...s } : fresh()
+    // Datos guardados con otra forma (corruptos o de otra versión) dejarían la app en blanco: se empieza de cero.
+    const valid = s && MODES.includes(s.dataset?.mode) && Array.isArray(s.order)
+      && (['table', 'freq', 'classes'] as const).every((k) => Array.isArray(s.dataset[k])) && typeof s.dataset.list === 'string'
+    return valid ? { ...fresh(), ...s } : fresh()
   } catch {
     return fresh()
   }
