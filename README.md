@@ -2,6 +2,11 @@
 
 App web (PWA, funciona sin conexión) para calcular medidas de tendencia central y dispersión y generar gráficos a partir de datos manuales, imágenes (OCR) o Excel/CSV. Todo se procesa en el navegador.
 
+**App publicada:** https://jeyvermyers.github.io/Estadistica-breve/
+
+## Publicación
+Cada `git push` a `main` ejecuta el flujo `.github/workflows/deploy.yml`: instala, corre las pruebas, compila con `BASE_PATH=/<repositorio>/` y publica `dist` en la rama `gh-pages` (GitHub Pages). Si una prueba falla, no se publica.
+
 ## Requisitos
 - Node.js 20 o superior
 
